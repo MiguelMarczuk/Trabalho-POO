@@ -1,0 +1,41 @@
+﻿@model IEnumerable<LojaVirtual.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Pedidos";
+}
+
+<h1>Lista de Pedidos</h1>
+
+<p>
+    <a asp-action="Criar" class="btn btn-primary">Novo Pedido</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Produtos</th>
+            <th>Total</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pedido in Model)
+        {
+            <tr>
+                <td>@pedido.Cliente?.Nome</td>
+                <td>
+                    @foreach (var item in pedido.ItensPedido)
+                    {
+                        <div>@item.Produto?.Nome - @item.Quantidade x @item.PrecoUnitario.ToString("C")</div>
+                    }
+                </td>
+                <td>@pedido.ItensPedido.Sum(i => i.Quantidade * i.PrecoUnitario).ToString("C")</td>
+                <td>
+                    <a asp-action="Detalhes" asp-route-id="@pedido.Id" class="btn btn-info btn-sm">Detalhes</a>
+                    <a asp-action="Excluir" asp-route-id="@pedido.Id" class="btn btn-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

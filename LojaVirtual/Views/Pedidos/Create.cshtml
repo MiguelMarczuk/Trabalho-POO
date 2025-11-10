@@ -1,0 +1,67 @@
+﻿@model LojaVirtual.Models.Pedido
+
+@{
+    ViewData["Title"] = "Criar Pedido";
+}
+
+<h1>Criar Pedido</h1>
+<hr />
+
+<form asp-action="Criar" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <!-- Selecionar Cliente -->
+    <div class="form-group mb-3">
+        <label for="clienteId">Cliente:</label>
+        <select name="clienteId" class="form-control" asp-items="ViewBag.Clientes">
+            <option value="">-- Selecione um cliente --</option>
+        </select>
+    </div>
+
+    <hr />
+    <h4>Itens do Pedido</h4>
+
+    <!-- Container dos produtos -->
+    <div id="produtosContainer">
+        <div class="produto-item row mb-2">
+            <div class="col-md-6">
+                <select name="produtosIds" class="form-control" asp-items="ViewBag.Produtos">
+                    <option value="">-- Selecione um produto --</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="number" name="quantidades" class="form-control" placeholder="Quantidade" min="1" value="1" />
+            </div>
+            <div class="col-md-3">
+                <button type="button" class="btn btn-danger" onclick="removerProduto(this)">Remover</button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary mt-2" onclick="addProduto()">+ Adicionar Produto</button>
+
+    <hr />
+    <div class="form-group">
+        <input type="submit" value="Salvar Pedido" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        function addProduto() {
+            const container = document.getElementById('produtosContainer');
+            const novo = container.firstElementChild.cloneNode(true);
+            container.appendChild(novo);
+        }
+
+        function removerProduto(botao) {
+            const container = document.getElementById('produtosContainer');
+            if (container.children.length > 1) {
+                botao.closest('.produto-item').remove();
+            } else {
+                alert("O pedido precisa ter pelo menos um produto.");
+            }
+        }
+    </script>
+}

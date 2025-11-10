@@ -1,0 +1,28 @@
+﻿@model IEnumerable<LojaVirtual.Models.ViewModels.ProdutosPorClienteVM>
+
+<h2>Produtos por Cliente</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Produtos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Cliente</td>
+                <td>
+                    @foreach (var produto in item.Produtos)
+                    {
+                        <span>@produto</span>
+                
+                        <br />
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

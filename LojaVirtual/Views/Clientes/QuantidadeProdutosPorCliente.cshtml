@@ -1,0 +1,27 @@
+﻿@model IEnumerable<LojaVirtual.Models.ViewModels.QuantidadeProdutosPorClienteVM>
+
+@{
+    ViewData["Title"] = "Quantidade de Produtos por Cliente";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Quantidade de Produtos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ClienteNome</td>
+                <td>@item.QuantidadeProdutos</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Voltar</a>
